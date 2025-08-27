@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgive Me, Sam 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 15px;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      min-height: 100vh;
+      text-align: center;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2rem;
+      line-height: 1.3;
+      animation: fadeIn 2s ease-in-out;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1rem;
+      margin: 15px auto;
+      padding: 0 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .btns {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      background: #fff;
+      color: #ff69b4;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      width: 80%;
+      max-width: 280px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #loveMeter {
+      margin-top: 25px;
+      width: 90%;
+      height: 22px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    #loveFill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff69b4, #ff4d6d);
+      border-radius: 20px;
+      transition: width 2s ease-in-out;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    #popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      color: #ff69b4;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: none;
+      font-size: 1.2rem;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    #typewriter {
+      font-size: 1rem;
+      margin-top: 20px;
+      color: #fffbea;
+      font-weight: bold;
+      min-height: 25px;
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>I'm Sorry, Sam 💖</h1>
+  <p>I know I made mistakes 😔 but please forgive me…  
+     You’re my happiness, my heart, my forever 💕</p>
+
+  <div class="btns">
+    <button onclick="forgive()">Yes, I Forgive 💘</button>
+    <button id="noBtn" onclick="moveNo()">No 😢</button>
+  </div>
+
+  <div id="loveMeter">
+    <div id="loveFill"></div>
+  </div>
+
+  <div id="popup">💌 Sam, you’re my everything! Thank you for forgiving me 💖</div>
+
+  <div id="typewriter"></div>
+
+  <script>
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 18 + 18 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 400);
+
+    // Forgive function
+    function forgive() {
+      document.getElementById("loveFill").style.width = "100%";
+      document.getElementById("popup").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("popup").style.display = "none";
+      }, 4000);
+    }
+
+    // No button moves on click (easier for touch than hover)
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 80);
+      btn.style.position = "absolute";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    // Typewriter love quotes
+    const quotes = [
+      "💖 Sam, I love you more than words can ever say.",
+      "🌸 You make my world brighter every single day.",
+      "✨ Life with you is the sweetest adventure.",
+      "💌 My heart beats only for you, forever."
+    ];
+    let i = 0, j = 0, currentQuote = "", isDeleting = false;
+
+    function typeWriter() {
+      if (i < quotes.length) {
+        if (!isDeleting && j <= quotes[i].length) {
+          currentQuote = quotes[i].substring(0, j++);
+          document.getElementById("typewriter").innerHTML = currentQuote;
+        } else if (isDeleting && j >= 0) {
+          currentQuote = quotes[i].substring(0, j--);
+          document.getElementById("typewriter").innerHTML = currentQuote;
+        }
+
+        if (j === quotes[i].length + 1) {
+          isDeleting = true;
+          setTimeout(typeWriter, 1200);
+          return;
+        } else if (isDeleting && j === 0) {
+          isDeleting = false;
+          i++;
+          if (i >= quotes.length) i = 0;
+        }
+      }
+      setTimeout(typeWriter, 100);
+    }
+    typeWriter();
+  </script>
+</body>
+</html>
